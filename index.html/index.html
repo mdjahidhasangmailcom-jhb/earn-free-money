@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn Free Money</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial;text-align:center;padding:25px}
+.logo{font-size:55px;margin-top:25px}
+h1{color:#ffd34e}
+.card{background:#142b45;padding:25px;border-radius:18px;margin:25px 0}
+.balance{font-size:35px;color:#42e98b;font-weight:bold}
+button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#1676ee;color:white;font-size:17px;font-weight:bold}
+small{color:#aebbd0}
+</style>
+</head>
+<body>
+<div class="logo">💰</div>
+<h1>Earn Free Money</h1>
+<p>Welcome to our earning app!</p>
+<div class="card">
+<p>Your Demo Balance</p>
+<div class="balance">৳ 0.00</div>
+<small>Demo balance — not withdrawable</small>
+</div>
+<button onclick="alert('Daily bonus coming soon!')">🎁 Daily Bonus</button>
+<button onclick="alert('Referral system coming soon!')">👥 Invite Friends</button>
+<button onclick="alert('Tasks coming soon!')">📋 Complete Tasks</button>
+<button onclick="alert('Withdrawal coming soon!')">💵 Withdraw</button>
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+</script>
+</body>
+</html>
