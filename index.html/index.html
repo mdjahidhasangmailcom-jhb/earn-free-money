@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,32 +7,281 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial;text-align:center;padding:25px}
-.logo{font-size:55px;margin-top:25px}
-h1{color:#ffd34e}
-.card{background:#142b45;padding:25px;border-radius:18px;margin:25px 0}
-.balance{font-size:35px;color:#42e98b;font-weight:bold}
-button{width:100%;padding:16px;margin:8px 0;border:0;border-radius:12px;background:#1676ee;color:white;font-size:17px;font-weight:bold}
+body{
+ margin:0;background:#071426;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:22px 18px;text-align:center;
+ background:#102440;border-bottom:1px solid #29415e
+}
+.logo{font-size:38px}
+h1{font-size:23px;color:#ffd34e;margin:8px}
+header p{color:#aebbd0;margin:5px}
+.page{display:none;padding:18px}
+.page.active{display:block}
+.card{
+ background:#142b45;padding:20px;
+ border-radius:17px;margin:15px 0;
+ border:1px solid #29415e
+}
+h2{font-size:21px;color:#ffd34e}
+h3{margin-top:5px}
+.balance{
+ font-size:34px;color:#42e98b;
+ font-weight:bold;margin:12px
+}
 small{color:#aebbd0}
+button{
+ border:0;border-radius:11px;padding:14px;
+ background:#1676ee;color:white;
+ font-size:15px;font-weight:bold;cursor:pointer
+}
+.action{width:100%;margin:7px 0}
+.green{background:#079b65}
+.gold{background:#b98212}
+input{
+ width:100%;padding:14px;margin:8px 0;
+ border:1px solid #38516d;border-radius:10px;
+ background:#071426;color:white;font-size:15px
+}
+.item{
+ background:#1c3857;padding:15px;
+ border-radius:12px;margin:10px 0;
+ text-align:left
+}
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ background:#102440;border-top:1px solid #29415e;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+ z-index:10
+}
+.nav{
+ background:transparent;color:#aebbd0;
+ padding:8px 2px;font-size:12px;
+ margin:0;border-radius:8px
+}
+.nav span{display:block;font-size:21px;margin-bottom:5px}
+.nav.active{color:#42e98b;background:#1b3855}
+.muted{color:#aebbd0;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="logo">💰</div>
-<h1>Earn Free Money</h1>
-<p>Welcome to our earning app!</p>
-<div class="card">
-<p>Your Demo Balance</p>
-<div class="balance">৳ 0.00</div>
-<small>Demo balance — not withdrawable</small>
-</div>
-<button onclick="alert('Daily bonus coming soon!')">🎁 Daily Bonus</button>
-<button onclick="alert('Referral system coming soon!')">👥 Invite Friends</button>
-<button onclick="alert('Tasks coming soon!')">📋 Complete Tasks</button>
-<button onclick="alert('Withdrawal coming soon!')">💵 Withdraw</button>
+
+<header>
+ <div class="logo">💰</div>
+ <h1>Earn Free Money</h1>
+ <p>Welcome to your earning dashboard!</p>
+</header>
+
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="card">
+  <h2>🏠 Welcome Home!</h2>
+  <p id="welcome">Hello, User 👋</p>
+  <small>Your Demo Balance</small>
+  <div class="balance">৳ 0.00</div>
+  <small>Demo balance — not withdrawable</small>
+ </div>
+
+ <div class="card">
+  <h3>🎁 Daily Bonus</h3>
+  <p class="muted">Visit here every day for your daily bonus.</p>
+  <button class="action gold" onclick="showPage('bonus')">
+   Claim Daily Bonus
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>👥 Invite Friends</h3>
+  <p class="muted">Invite your friends and grow your community.</p>
+  <button class="action" onclick="alert('Referral system coming soon!')">
+   Invite Friends
+  </button>
+ </div>
+</section>
+
+<!-- OFFICIAL -->
+<section id="official" class="page">
+ <h2>🌐 Official Community</h2>
+ <p class="muted">Stay connected with our official platforms.</p>
+
+ <div class="item">
+  <h3>📢 Official Channel</h3>
+  <p class="muted">Get the latest announcements.</p>
+  <button class="action" onclick="alert('Official channel link coming soon!')">
+   Join Channel
+  </button>
+ </div>
+
+ <div class="item">
+  <h3>👥 Official Group</h3>
+  <p class="muted">Connect with our community.</p>
+  <button class="action" onclick="alert('Official group link coming soon!')">
+   Join Group
+  </button>
+ </div>
+
+ <div class="item">
+  <h3>💬 Support</h3>
+  <p class="muted">Contact our support team.</p>
+  <button class="action" onclick="alert('Support link coming soon!')">
+   Contact Support
+  </button>
+ </div>
+</section>
+
+<!-- TASK -->
+<section id="task" class="page">
+ <h2>📋 Complete Tasks</h2>
+ <p class="muted">Complete available tasks to earn rewards.</p>
+
+ <div class="item">
+  <h3>📺 Watch Advertisement</h3>
+  <p class="muted">Watch an advertisement to complete a task.</p>
+  <button class="action" onclick="alert('Advertisement tasks coming soon!')">
+   Start Task
+  </button>
+ </div>
+
+ <div class="item">
+  <h3>📢 Join Telegram Channel</h3>
+  <p class="muted">Join our official Telegram channel.</p>
+  <button class="action" onclick="alert('Channel task coming soon!')">
+   Start Task
+  </button>
+ </div>
+
+ <div class="item">
+  <h3>👥 Join Telegram Group</h3>
+  <p class="muted">Join our official community group.</p>
+  <button class="action" onclick="alert('Group task coming soon!')">
+   Start Task
+  </button>
+ </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <h2>👤 My Profile</h2>
+
+ <div class="card">
+  <h3>Account Information</h3>
+  <p id="userName">Name: User</p>
+  <p id="userId">Telegram ID: Not available</p>
+  <p>Account Status: Demo</p>
+ </div>
+
+ <div class="item">
+  <h3>💵 Withdraw</h3>
+  <p class="muted">Manage your withdrawal request.</p>
+  <button class="action" onclick="showPage('withdraw')">
+   Withdraw
+  </button>
+ </div>
+
+ <div class="item">
+  <h3>📜 Transaction History</h3>
+  <p class="muted">View your transaction records.</p>
+  <button class="action" onclick="showPage('history')">
+   View History
+  </button>
+ </div>
+</section>
+
+<!-- DAILY BONUS -->
+<section id="bonus" class="page">
+ <h2>🎁 Daily Bonus</h2>
+ <div class="card">
+  <h3>Collect Your Daily Bonus</h3>
+  <p class="muted">Daily bonus feature is coming soon.</p>
+  <button class="action gold" onclick="alert('Daily bonus is not active yet!')">
+   Collect Bonus
+  </button>
+  <button class="action" onclick="showPage('home')">Back to Home</button>
+ </div>
+</section>
+
+<!-- WITHDRAW -->
+<section id="withdraw" class="page">
+ <h2>💵 Withdraw</h2>
+ <div class="card">
+  <p class="muted">Withdrawal service is not active yet.</p>
+  <label>Payment Method</label>
+  <input placeholder="bKash / Nagad / Rocket" disabled>
+  <label>Amount (BDT)</label>
+  <input type="number" placeholder="Enter amount" disabled>
+  <button class="action" onclick="alert('Withdrawal is coming soon!')">
+   Submit Request
+  </button>
+  <button class="action" onclick="showPage('profile')">Back to Profile</button>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <h2>📜 Transaction History</h2>
+ <div class="card">
+  <p class="muted">No transactions available yet.</p>
+  <small>Transaction records will appear here when the system is connected.</small>
+  <button class="action" onclick="showPage('profile')">
+   Back to Profile
+  </button>
+ </div>
+</section>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom">
+ <button class="nav active" onclick="showPage('home',this)">
+  <span>🏠</span>Home
+ </button>
+ <button class="nav" onclick="showPage('official',this)">
+  <span>🌐</span>Official
+ </button>
+ <button class="nav" onclick="showPage('task',this)">
+  <span>📋</span>Task
+ </button>
+ <button class="nav" onclick="showPage('profile',this)">
+  <span>👤</span>Profile
+ </button>
+</nav>
+
 <script>
 const tg = window.Telegram.WebApp;
 tg.ready();
 tg.expand();
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+
+ if(btn){
+  document.querySelectorAll('.nav').forEach(b=>{
+   b.classList.remove('active');
+  });
+  btn.classList.add('active');
+ }else{
+  document.querySelectorAll('.nav').forEach(b=>{
+   b.classList.toggle('active',
+    b.getAttribute('onclick').includes("'"+id+"'")
+   );
+  });
+ }
+ window.scrollTo(0,0);
+}
+
+const user = tg.initDataUnsafe?.user;
+if(user){
+ document.getElementById('welcome').textContent =
+  'Hello, '+(user.first_name || 'User')+' 👋';
+ document.getElementById('userName').textContent =
+  'Name: '+(user.first_name || 'User');
+ document.getElementById('userId').textContent =
+  'Telegram ID: '+user.id;
+}
 </script>
 </body>
 </html>
